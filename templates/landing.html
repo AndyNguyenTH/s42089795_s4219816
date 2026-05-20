@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Preventable Infectious Diseases - Home</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .hero-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 4rem 0;
+        }
+        .stats-card {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        .stats-card:hover {
+            transform: translateY(-5px);
+        }
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #667eea;
+        }
+        .stat-label {
+            color: #6c757d;
+            font-size: 1.1rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="{{ url_for('landing_page') }}">Preventable Infectious Diseases</a>
+            <div class="navbar-nav">
+                <a class="nav-link" href="{{ url_for('mission_statement') }}">Mission Statement</a>
+                <a class="nav-link" href="{{ url_for('vaccination_rates') }}">Vaccination Rates</a>
+                <a class="nav-link" href="{{ url_for('infection_data') }}">Infection Data</a>
+                <a class="nav-link" href="{{ url_for('improvement') }}">Rate Improvements</a>
+                <a class="nav-link" href="{{ url_for('above_average') }}">Above Average</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container text-center">
+            <h1 class="display-4 mb-4">Investigating Preventable Infectious Diseases</h1>
+            <p class="lead mb-5">Explore global vaccination and infection data to understand public health trends</p>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="container my-5">
+        <div class="row text-center g-4">
+            <div class="col-md-3">
+                <div class="stats-card p-4">
+                    <div class="stat-number">{{ total_countries }}</div>
+                    <div class="stat-label">Countries Covered</div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stats-card p-4">
+                    <div class="stat-number">{{ "{:,}".format(total_vaccinations) }}</div>
+                    <div class="stat-label">Vaccinations Administered</div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stats-card p-4">
+                    <div class="stat-number">{{ "{:,}".format(total_cases) }}</div>
+                    <div class="stat-label">Disease Cases Reported</div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stats-card p-4">
+                    <div class="stat-number">{{ disease_list|length }}</div>
+                    <div class="stat-label">Diseases Tracked</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="container my-5">
+        <h2 class="text-center mb-5">What You Can Explore</h2>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title">Vaccination Rates by Country</h5>
+                        <p class="card-text">Filter vaccination data by country, region, year, and antigen type to see progress toward herd immunity goals.</p>
+                        <a href="{{ url_for('vaccination_rates') }}" class="btn btn-primary btn-sm">Explore Vaccination Data</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title">Infection Data Analysis</h5>
+                        <p class="card-text">Examine infection rates across different economic statuses and track disease prevalence over time.</p>
+                        <a href="{{ url_for('infection_data') }}" class="btn btn-primary btn-sm">Explore Infection Data</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title">Trend Analysis</h5>
+                        <p class="card-text">Identify countries with the biggest improvements in vaccination rates and those exceeding average infection rates.</p>
+                        <a href="{{ url_for('improvement') }}" class="btn btn-primary btn-sm">See Improvements</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4 mt-5">
+        <div class="container text-center">
+            <p class="mb-0">© 2026 Preventable Infectious Diseases Observatory. Data sourced from WHO and global health organizations.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
